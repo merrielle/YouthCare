@@ -40,7 +40,7 @@
 }
 
 .light:hover {
-  background: var(--light-green);
+  background: var(--green);
 }
 
 .gray {
