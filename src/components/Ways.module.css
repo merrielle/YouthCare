@@ -50,11 +50,6 @@
   padding: 32px;
   border-radius: 30px;
   box-shadow: var(--shadow-subtle);
-  transition: translate 0.15s;
-}
-
-.card:hover {
-  translate: 0 -3px;
 }
 
 .card:hover .action {
@@ -97,15 +92,5 @@
 
   .card {
     min-height: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
-
-  .card:hover {
-    translate: none;
   }
 }

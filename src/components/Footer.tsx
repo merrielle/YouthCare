@@ -15,7 +15,9 @@ export default function Footer() {
       <div className="container">
         <div className={styles.info}>
           <div className={styles.acknowledgement}>
-            <img src={logo} alt="YouthCare" width={219} height={64} />
+            <a href="#top" aria-label="YouthCare, back to top">
+              <img src={logo} alt="" width={219} height={64} />
+            </a>
             <p>
               With great respect, YouthCare acknowledges our program sites reside on the
               traditional land of the Duwamish People, who have stewarded this land through many

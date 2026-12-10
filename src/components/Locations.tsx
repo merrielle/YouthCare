@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useCarousel } from '../hooks/useCarousel';
 import { links } from '../links';
 import orionPhoto from '../assets/orion-center.webp';
 import ButtonLink from './ButtonLink';
-import CarouselDots from './CarouselDots';
+import CarouselControls from './CarouselControls';
+import CarouselSlide from './CarouselSlide';
 import styles from './Locations.module.css';
 
 type Location = {
@@ -44,16 +45,18 @@ const locations: Location[] = [
 ];
 
 export default function Locations() {
-  const [active, setActive] = useState(0);
+  const { slide, controls, sectionProps, hoverProps } = useCarousel(locations.length);
 
   return (
-    <section className={styles.section} aria-label="YouthCare locations">
+    <section className={styles.section} {...sectionProps} aria-label="YouthCare locations">
       {/* Slides share one grid cell, so the section keeps the height of the tallest. */}
-      <div className={`container ${styles.slides}`}>
+      <div className={`container ${styles.slides}`} {...hoverProps}>
         {locations.map((location, index) => (
-          <div
+          <CarouselSlide
             key={location.name}
-            className={index === active ? `${styles.slide} ${styles.active}` : styles.slide}
+            index={index}
+            slide={slide}
+            className={styles.slide}
           >
             {location.photo ? (
               <img
@@ -79,15 +82,14 @@ export default function Locations() {
                 </ButtonLink>
               </div>
             </div>
-          </div>
+          </CarouselSlide>
         ))}
       </div>
-      <CarouselDots
+      <CarouselControls
+        {...controls}
         label="Locations"
         slides={locations.map((location) => location.name)}
-        active={active}
-        onSelect={setActive}
-        className={styles.dots}
+        className={styles.controls}
       />
     </section>
   );

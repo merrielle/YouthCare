@@ -1,6 +1,7 @@
 .section {
   position: relative;
   padding-block: 100px;
+  overflow: hidden;
   background:
     radial-gradient(
       ellipse 716.5px 382.5px at calc(100% - 150px) -17.5px,
@@ -35,11 +36,6 @@
 
 .slide {
   grid-area: 1 / 1;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 0.3s,
-    visibility 0.3s;
   display: grid;
   grid-template-columns: 536fr 538fr;
   align-items: center;
@@ -52,11 +48,6 @@
   aspect-ratio: 536 / 420;
   border-radius: 40px;
   object-fit: cover;
-}
-
-.active {
-  visibility: visible;
-  opacity: 1;
 }
 
 .placeholder {
@@ -95,9 +86,9 @@
   gap: 16px;
 }
 
-.dots {
+.controls {
   position: absolute;
-  bottom: 35px;
+  bottom: 28px;
   left: 50%;
   translate: -50%;
 }
@@ -121,15 +112,5 @@
   .text {
     max-width: 620px;
     margin-inline: auto;
-  }
-
-  .dots {
-    bottom: 30px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide {
-    transition: none;
   }
 }

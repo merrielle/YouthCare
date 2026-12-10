@@ -36,7 +36,7 @@ export default function Ways() {
         <ul className={styles.cards}>
           {cards.map((card) => (
             <li key={card.title}>
-              <a className={`${styles.card} ${card.className}`} href={card.href}>
+              <a className={`lift ${styles.card} ${card.className}`} href={card.href}>
                 <h3>{card.title}</h3>
                 <p>{card.body}</p>
                 <span className={styles.action}>

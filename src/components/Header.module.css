@@ -42,6 +42,10 @@
   cursor: pointer;
 }
 
+.toggle:hover {
+  background: var(--light-green);
+}
+
 @media (max-width: 1120px) {
   .toggle {
     display: block;

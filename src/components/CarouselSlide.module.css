@@ -1,0 +1,39 @@
+.slide {
+  visibility: hidden;
+}
+
+.active {
+  visibility: visible;
+}
+
+.entering {
+  animation: enter 0.6s ease-in-out;
+}
+
+.leaving {
+  animation: leave 0.6s ease-in-out;
+}
+
+@keyframes enter {
+  from {
+    transform: translateX(calc(var(--direction) * 100vw));
+  }
+}
+
+@keyframes leave {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: visible;
+    transform: translateX(calc(var(--direction) * -100vw));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entering,
+  .leaving {
+    animation: none;
+  }
+}

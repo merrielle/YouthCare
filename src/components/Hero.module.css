@@ -14,19 +14,6 @@
   inset: 0;
 }
 
-.slide {
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 0.4s,
-    visibility 0.4s;
-}
-
-.active {
-  visibility: visible;
-  opacity: 1;
-}
-
 /* The label sits in the area left of the message card. */
 .placeholder {
   display: grid;
@@ -97,9 +84,9 @@
   gap: 16px 24px;
 }
 
-.dots {
+.controls {
   position: absolute;
-  bottom: 20px;
+  bottom: 16px;
   left: 50%;
   translate: -50%;
 }
@@ -118,6 +105,25 @@
     flex-direction: column;
     min-height: 0;
     padding-block: 0 40px;
+    /* The right-hand glow mirrors the one at the top of the next section. */
+    background:
+      radial-gradient(
+        ellipse 550px 380px at 100% 100%,
+        rgb(187 220 133 / 0.75),
+        rgb(187 220 133 / 0.615) 25%,
+        rgb(187 220 133 / 0.3375) 50%,
+        rgb(187 220 133 / 0.105) 75%,
+        rgb(187 220 133 / 0)
+      ),
+      radial-gradient(
+        ellipse 550px 380px at 0 var(--photo-height),
+        rgb(138 196 50 / 0.6),
+        rgb(138 196 50 / 0.492) 25%,
+        rgb(138 196 50 / 0.27) 50%,
+        rgb(138 196 50 / 0.084) 75%,
+        rgb(138 196 50 / 0)
+      ),
+      var(--lightest-green);
   }
 
   .photo {
@@ -128,23 +134,25 @@
     position: relative;
     width: 100%;
     height: var(--photo-height);
+    overflow: hidden;
   }
 
   .placeholder {
-    padding: 0 0 48px;
+    padding: 0 0 32px;
   }
 
   .inner {
-    margin-top: -48px;
+    margin-top: 32px;
   }
 
   .card {
+    width: 100%;
+    max-width: 640px;
     margin-inline: auto;
-    background: #fffffff2;
   }
 
-  .dots {
-    top: calc(var(--photo-height) - 88px);
+  .controls {
+    top: calc(var(--photo-height) - 56px);
     bottom: auto;
   }
 }
@@ -156,11 +164,5 @@
 
   .actions {
     gap: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide {
-    transition: none;
   }
 }

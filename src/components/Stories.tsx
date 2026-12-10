@@ -47,7 +47,7 @@ export default function Stories() {
         </div>
         <ul className={styles.cards}>
           {stories.map((story) => (
-            <li key={story.title} className={styles.card}>
+            <li key={story.title} className={`lift ${styles.card}`}>
               <img
                 className={styles.photo}
                 src={story.image}

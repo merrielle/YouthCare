@@ -1,0 +1,82 @@
+/* The dark pill keeps the controls readable over any photo. */
+.controls {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 40px;
+  background: rgb(21 25 21 / 0.75);
+  color: var(--white);
+}
+
+.button,
+.dot {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 36px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.button {
+  width: 36px;
+}
+
+.button:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.play {
+  position: relative;
+  margin-left: 5px;
+}
+
+.play::before {
+  position: absolute;
+  left: -3px;
+  width: 1px;
+  height: 18px;
+  background: rgb(255 255 255 / 0.4);
+  content: '';
+}
+
+.dot {
+  min-width: 26px;
+  padding-inline: 8px;
+}
+
+.dot::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.6);
+  transition:
+    width 0.3s,
+    background-color 0.3s;
+  content: '';
+}
+
+.dot:hover::before {
+  background: var(--white);
+}
+
+.dot[aria-current]::before {
+  width: 28px;
+  background: var(--green);
+}
+
+.button:focus-visible,
+.dot:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::before {
+    transition: none;
+  }
+}

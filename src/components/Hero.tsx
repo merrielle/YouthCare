@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useCarousel } from '../hooks/useCarousel';
 import { links } from '../links';
 import hero from '../assets/hero.webp';
 import heroSmall from '../assets/hero-1280.webp';
 import ButtonLink from './ButtonLink';
-import CarouselDots from './CarouselDots';
+import CarouselControls from './CarouselControls';
+import CarouselSlide from './CarouselSlide';
 import styles from './Hero.module.css';
 
 type Photo = { src: string; srcSet?: string; alt: string };
@@ -25,15 +26,17 @@ const slides: Slide[] = [
 ];
 
 export default function Hero() {
-  const [active, setActive] = useState(0);
+  const { slide: current, controls, sectionProps } = useCarousel(slides.length);
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-heading">
+    <section className={styles.hero} {...sectionProps} aria-labelledby="hero-heading">
       <div className={styles.photos}>
         {slides.map((slide, index) => (
-          <div
+          <CarouselSlide
             key={slide.name}
-            className={index === active ? `${styles.slide} ${styles.active}` : styles.slide}
+            index={index}
+            slide={current}
+            className={styles.slide}
           >
             {slide.photo ? (
               <img
@@ -46,7 +49,7 @@ export default function Hero() {
             ) : (
               <div className={styles.placeholder}>Hero {slide.name} coming soon</div>
             )}
-          </div>
+          </CarouselSlide>
         ))}
       </div>
       <div className={`container ${styles.inner}`}>
@@ -72,12 +75,11 @@ export default function Hero() {
           </p>
         </div>
       </div>
-      <CarouselDots
+      <CarouselControls
+        {...controls}
         label="Hero photos"
         slides={slides.map((slide) => slide.name)}
-        active={active}
-        onSelect={setActive}
-        className={styles.dots}
+        className={styles.controls}
       />
     </section>
   );
