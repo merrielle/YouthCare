@@ -8,7 +8,7 @@ const stats = [
     value: '3x',
     label: 'More likely to have safe housing at exit vs. other homeless response systems',
   },
-  { value: '$16m', label: 'In contributions and grants in 2014' },
+  { value: '$16m', label: 'In contributions and grants in 2024' },
 ];
 
 export default function Impact() {
