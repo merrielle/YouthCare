@@ -21,9 +21,9 @@
   background: var(--donate);
 }
 
-/* Text stays dark: 7:1 contrast, against 2.4:1 for white. */
 .donate:hover {
   background: var(--donate-dark);
+  color: var(--white);
 }
 
 .dark {
