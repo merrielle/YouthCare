@@ -1,0 +1,111 @@
+.section {
+  padding-block: 72px 79px;
+  background:
+    radial-gradient(
+      ellipse 550px 380px at 100% 0,
+      rgb(187 220 133 / 0.75),
+      rgb(187 220 133 / 0.615) 25%,
+      rgb(187 220 133 / 0.3375) 50%,
+      rgb(187 220 133 / 0.105) 75%,
+      rgb(187 220 133 / 0)
+    ),
+    radial-gradient(
+      ellipse 550px 380px at 0 100%,
+      rgb(187 220 133 / 0.75),
+      rgb(187 220 133 / 0.615) 25%,
+      rgb(187 220 133 / 0.3375) 50%,
+      rgb(187 220 133 / 0.105) 75%,
+      rgb(187 220 133 / 0)
+    ),
+    radial-gradient(
+      ellipse 600px 210px at 50% 110px,
+      rgb(255 255 255 / 0.6),
+      rgb(255 255 255 / 0.492) 25%,
+      rgb(255 255 255 / 0.27) 50%,
+      rgb(255 255 255 / 0.084) 75%,
+      rgb(255 255 255 / 0)
+    ),
+    var(--lightest-green);
+}
+
+.intro {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  min-height: 260px;
+  padding: 32px;
+  border-radius: 30px;
+  box-shadow: var(--shadow-subtle);
+  transition: translate 0.15s;
+}
+
+.card:hover {
+  translate: 0 -3px;
+}
+
+.card:hover .action {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card h3 {
+  font-size: 2.25rem;
+}
+
+.action {
+  margin-top: auto;
+  font-weight: 800;
+}
+
+.volunteer {
+  background: var(--light-green);
+}
+
+.help {
+  background: var(--green);
+}
+
+.donate {
+  background: var(--dark-green);
+  color: var(--lightest-green);
+}
+
+.donate h3,
+.donate .action {
+  color: var(--light-green);
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .card {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    translate: none;
+  }
+}

@@ -1,0 +1,25 @@
+const SITE = 'https://youthcare.org';
+
+export const links = {
+  about: `${SITE}/about/`,
+  approach: `${SITE}/homeless-youth-services/`,
+  news: `${SITE}/blog/`,
+  newsCategory: `${SITE}/blog/category/news/`,
+  getInvolved: `${SITE}/ways-to-make-an-impact/`,
+  getHelp: `${SITE}/get-help/`,
+  donate: `${SITE}/donate/`,
+  volunteer: `${SITE}/volunteer-today/`,
+  orionCenter: `${SITE}/homeless-youth-services/engagement-services/youthcares-orion-center/`,
+  universityDistrict: `${SITE}/homeless-youth-services/engagement-services/university-district-youth-center/`,
+  southSeattle: `${SITE}/homeless-youth-services/engagement-services/south-seattle-shelter/`,
+  inKindNeeds: `${SITE}/what-we-need-now/`,
+  financials: `${SITE}/annual-reports-financial-information/`,
+  employment: `${SITE}/employment-at-youthcare/`,
+  contact: `${SITE}/contact/`,
+  privacy: `${SITE}/privacy-policy/`,
+  accessibility: `${SITE}/accessibility-statement/`,
+  storyMeghanne: `${SITE}/blog/a-full-circle-moment-meghanne-storeys-journey-of-hope-music-and-the-power-of-showing-up/`,
+  storyAmerique: `${SITE}/blog/building-a-future-amerique-finds-her-path-at-youthbuild/`,
+  helpPhone: 'tel:+18004957802',
+  officePhone: 'tel:+12066944500',
+} as const;

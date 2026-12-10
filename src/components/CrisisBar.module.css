@@ -1,0 +1,16 @@
+.bar {
+  padding-block: 13px;
+  background: var(--black);
+  color: var(--lightest-green);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.bar a {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+}

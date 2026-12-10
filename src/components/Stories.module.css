@@ -1,0 +1,128 @@
+.section {
+  padding-block: 74px 82px;
+  background:
+    radial-gradient(
+      ellipse 650px 400px at 261px 180px,
+      rgb(138 196 50 / 0.2),
+      rgb(138 196 50 / 0.164) 25%,
+      rgb(138 196 50 / 0.09) 50%,
+      rgb(138 196 50 / 0.028) 75%,
+      rgb(138 196 50 / 0)
+    ),
+    radial-gradient(
+      ellipse 789px 431px at calc(100% - 286px) 149px,
+      rgb(138 196 50 / 0.36),
+      rgb(138 196 50 / 0.295) 25%,
+      rgb(138 196 50 / 0.162) 50%,
+      rgb(138 196 50 / 0.05) 75%,
+      rgb(138 196 50 / 0)
+    ),
+    radial-gradient(
+      ellipse 518.5px 392px at 224.5px 419px,
+      rgb(138 196 50 / 0.6),
+      rgb(138 196 50 / 0.492) 25%,
+      rgb(138 196 50 / 0.27) 50%,
+      rgb(138 196 50 / 0.084) 75%,
+      rgb(138 196 50 / 0)
+    ),
+    var(--lightest-green);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.heading {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 2.875rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  position: relative;
+  min-height: 418px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--green);
+  box-shadow: var(--shadow-subtle);
+}
+
+.photo {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 20px 24px 23px;
+}
+
+.tag {
+  padding: 4px 11px;
+  border-radius: 25px;
+  background: var(--dark-green);
+  color: var(--lightest-green);
+  font: 800 0.875rem/1.45 var(--font-ui);
+}
+
+.title {
+  font: 800 1.25rem/1.45 var(--font-body);
+  text-wrap: wrap;
+}
+
+/* Makes the whole card clickable while keeping the link text short. */
+.title a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  content: '';
+}
+
+.card:hover .title a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.title a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.title a:focus-visible::after {
+  outline: 3px solid var(--black);
+  outline-offset: -5px;
+}
+
+.date {
+  font-size: var(--body-sm);
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .photo {
+    height: auto;
+    aspect-ratio: 359 / 190;
+  }
+}

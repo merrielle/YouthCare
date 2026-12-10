@@ -1,0 +1,135 @@
+.section {
+  position: relative;
+  padding-block: 100px;
+  background:
+    radial-gradient(
+      ellipse 716.5px 382.5px at calc(100% - 150px) -17.5px,
+      rgb(138 196 50 / 0.272),
+      rgb(138 196 50 / 0.223) 25%,
+      rgb(138 196 50 / 0.1224) 50%,
+      rgb(138 196 50 / 0.038) 75%,
+      rgb(138 196 50 / 0)
+    ),
+    radial-gradient(
+      ellipse 949px 431px at -94px calc(100% - 123px),
+      rgb(18 102 4 / 0.6),
+      rgb(18 102 4 / 0.492) 25%,
+      rgb(18 102 4 / 0.27) 50%,
+      rgb(18 102 4 / 0.084) 75%,
+      rgb(18 102 4 / 0)
+    ),
+    radial-gradient(
+      ellipse 949px 431px at calc(100% + 38px) 122px,
+      rgb(18 102 4 / 0.6),
+      rgb(18 102 4 / 0.492) 25%,
+      rgb(18 102 4 / 0.27) 50%,
+      rgb(18 102 4 / 0.084) 75%,
+      rgb(18 102 4 / 0)
+    ),
+    var(--light-green);
+}
+
+.slides {
+  display: grid;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+  display: grid;
+  grid-template-columns: 536fr 538fr;
+  align-items: center;
+  gap: 62px;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 536 / 420;
+  border-radius: 40px;
+  object-fit: cover;
+}
+
+.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--lightest-green);
+  background: rgb(18 102 4 / 0.55);
+  color: var(--lightest-green);
+  font-weight: 800;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.badge {
+  padding: 4px 11px;
+  border-radius: 25px;
+  background: var(--gray-3);
+  color: var(--lightest-green);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.heading {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 2.75rem);
+  text-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  translate: -50%;
+}
+
+@media (max-width: 1000px) {
+  .section {
+    padding-block: 64px 96px;
+  }
+
+  .slide {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 36px;
+  }
+
+  .photo {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .text {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .dots {
+    bottom: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+}

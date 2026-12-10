@@ -1,0 +1,57 @@
+.section {
+  padding-block: 92px 144px;
+  background:
+    radial-gradient(
+      ellipse 650px 450px at 0 120px,
+      rgb(214 154 0 / 0.27),
+      rgb(214 154 0 / 0.2214) 25%,
+      rgb(214 154 0 / 0.1215) 50%,
+      rgb(214 154 0 / 0.0378) 75%,
+      rgb(214 154 0 / 0)
+    ),
+    radial-gradient(
+      ellipse 550px 380px at 100% calc(100% - 20px),
+      rgb(250 187 15 / 0.15),
+      rgb(250 187 15 / 0.123) 25%,
+      rgb(250 187 15 / 0.0675) 50%,
+      rgb(250 187 15 / 0.021) 75%,
+      rgb(250 187 15 / 0)
+    ),
+    var(--white);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+}
+
+.intro {
+  display: grid;
+  gap: 12px;
+}
+
+.heading {
+  color: var(--donate-dark);
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.125rem);
+}
+
+/* 9px rather than the design's 15px, so all six fit on one 1136px row. */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 9px;
+}
+
+.donate {
+  padding-inline: 20px;
+}
+
+@media (max-width: 1000px) {
+  .section {
+    padding-block: 64px 80px;
+  }
+}

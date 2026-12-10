@@ -1,0 +1,166 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 660px;
+  padding-block: 72px;
+  overflow: hidden;
+  background: var(--lightest-green);
+}
+
+.photos,
+.slide {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+
+.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* The label sits in the area left of the message card. */
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-right: max(50%, 560px);
+  background: linear-gradient(120deg, var(--dark-green), var(--green) 60%, var(--light-green));
+  color: var(--lightest-green);
+  font-weight: 800;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.inner {
+  position: relative;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 522px;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 40px;
+  border-radius: 30px;
+  background: #ffffffe0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.card strong {
+  font-weight: 800;
+}
+
+.badge {
+  padding: 5px 16px;
+  border-radius: 28px;
+  background: var(--green);
+  box-shadow: var(--shadow-subtle);
+  font: 800 0.875rem/1.45 var(--font-ui);
+}
+
+.heading {
+  font-size: clamp(1.4rem, 7.6vw, 3rem);
+  text-wrap: wrap;
+}
+
+.highlight {
+  display: block;
+  width: fit-content;
+  padding-inline: 10px;
+  border-radius: 10px;
+  background: var(--green);
+  box-shadow: var(--shadow-subtle);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  translate: -50%;
+}
+
+/* Keep the face clear of the card as the viewport narrows. */
+@media (max-width: 1279px) {
+  .photo {
+    object-position: 80% 45%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    --photo-height: clamp(260px, 47vw, 480px);
+
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 0 40px;
+  }
+
+  .photo {
+    object-position: 35% 50%;
+  }
+
+  .photos {
+    position: relative;
+    width: 100%;
+    height: var(--photo-height);
+  }
+
+  .placeholder {
+    padding: 0 0 48px;
+  }
+
+  .inner {
+    margin-top: -48px;
+  }
+
+  .card {
+    margin-inline: auto;
+    background: #fffffff2;
+  }
+
+  .dots {
+    top: calc(var(--photo-height) - 88px);
+    bottom: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 28px 24px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+}
