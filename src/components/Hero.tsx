@@ -115,6 +115,7 @@ export default function Hero() {
         label="Hero photos"
         slides={slides.map((slide) => slide.name)}
         className={styles.controls}
+        pauseClassName={styles.pause}
       />
     </section>
   );

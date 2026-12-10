@@ -9,7 +9,7 @@
 }
 
 /* Each control keeps a click area of at least 24px. */
-.button,
+.pause,
 .dot {
   display: grid;
   place-items: center;
@@ -22,16 +22,17 @@
   cursor: pointer;
 }
 
-.button {
-  width: 24px;
+/* Has its own dark circle, so it stays readable over light photos. */
+.pause {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(21 25 21 / 0.55);
+  color: var(--white);
 }
 
-.button:hover {
-  background: rgb(255 255 255 / 0.2);
-}
-
-.play {
-  margin-left: 3px;
+.pause:hover {
+  background: rgb(21 25 21 / 0.8);
 }
 
 .dot {
@@ -57,7 +58,7 @@
   background: var(--white);
 }
 
-.button:focus-visible,
+.pause:focus-visible,
 .dot:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: -2px;

@@ -93,6 +93,12 @@
   translate: -50%;
 }
 
+.pause {
+  position: absolute;
+  right: 16px;
+  bottom: 28px;
+}
+
 @media (max-width: 1000px) {
   .section {
     padding-block: 64px 96px;

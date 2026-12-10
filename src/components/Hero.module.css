@@ -81,6 +81,12 @@
   translate: -50%;
 }
 
+.pause {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+
 /* Keep the face clear of the card as the viewport narrows. */
 @media (max-width: 1279px) {
   .photo {
@@ -138,7 +144,12 @@
   }
 
   .controls {
-    top: calc(var(--photo-height) - 56px);
+    top: calc(var(--photo-height) - 44px);
+    bottom: auto;
+  }
+
+  .pause {
+    top: calc(var(--photo-height) - 44px);
     bottom: auto;
   }
 }

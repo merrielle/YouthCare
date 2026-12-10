@@ -90,6 +90,7 @@ export default function Locations() {
         label="Locations"
         slides={locations.map((location) => location.name)}
         className={styles.controls}
+        pauseClassName={styles.pause}
       />
     </section>
   );
