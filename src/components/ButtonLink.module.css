@@ -32,7 +32,7 @@
 }
 
 .dark:hover {
-  background: var(--gray-4);
+  background: var(--charcoal);
 }
 
 .light {
@@ -48,7 +48,7 @@
 }
 
 .gray:hover {
-  filter: brightness(0.93);
+  background: var(--gray-2);
 }
 
 .chip {
