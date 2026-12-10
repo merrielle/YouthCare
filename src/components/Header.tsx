@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { links } from '../links';
 import logo from '../assets/logo.svg';
-import logoDark from '../assets/logo-footer.svg';
 import ButtonLink from './ButtonLink';
 import styles from './Header.module.css';
 
@@ -22,15 +21,7 @@ export default function Header() {
     >
       <div className={`container ${styles.inner}`}>
         <a href={import.meta.env.BASE_URL} aria-label="YouthCare home">
-          <picture>
-            <source
-              media="(prefers-color-scheme: dark)"
-              srcSet={logoDark}
-              width={192}
-              height={56}
-            />
-            <img src={logo} alt="" width={208} height={56} />
-          </picture>
+          <img src={logo} alt="" width={208} height={56} />
         </a>
         <button
           type="button"

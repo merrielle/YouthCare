@@ -1,4 +1,6 @@
 :root {
+  color-scheme: only light;
+
   --white: #fff;
   --lightest-green: #eef6dc;
   --light-green: #bbdc85;
