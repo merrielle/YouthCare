@@ -8,8 +8,6 @@ type Props = {
   active: number;
   playing: boolean;
   onSelect: (index: number) => void;
-  onNext: () => void;
-  onPrevious: () => void;
   onTogglePlaying: () => void;
   className?: string;
 };
@@ -17,8 +15,8 @@ type Props = {
 function Icon({ path }: { path: string }) {
   return (
     <svg
-      width="20"
-      height="20"
+      width="14"
+      height="14"
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
@@ -38,8 +36,6 @@ export default function CarouselControls({
   active,
   playing,
   onSelect,
-  onNext,
-  onPrevious,
   onTogglePlaying,
   className,
 }: Props) {
@@ -49,9 +45,6 @@ export default function CarouselControls({
       aria-label={label}
       className={[styles.controls, className].filter(Boolean).join(' ')}
     >
-      <button type="button" className={styles.button} aria-label="Previous" onClick={onPrevious}>
-        <Icon path="M12 4 6 10l6 6" />
-      </button>
       {slides.map((slide, index) => (
         <button
           key={slide}
@@ -62,9 +55,6 @@ export default function CarouselControls({
           onClick={() => onSelect(index)}
         />
       ))}
-      <button type="button" className={styles.button} aria-label="Next" onClick={onNext}>
-        <Icon path="m8 4 6 6-6 6" />
-      </button>
       <button
         type="button"
         className={`${styles.button} ${styles.play}`}

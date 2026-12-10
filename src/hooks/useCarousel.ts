@@ -23,8 +23,6 @@ export function useCarousel(count: number) {
   const goTo = (index: number, direction = index > active ? 1 : -1) => {
     if (index !== active) setSlide({ active: index, previous: active, direction });
   };
-  const next = () => goTo((active + 1) % count, 1);
-  const previous = () => goTo((active - 1 + count) % count, -1);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
@@ -51,8 +49,6 @@ export function useCarousel(count: number) {
       active,
       playing,
       onSelect: goTo,
-      onNext: next,
-      onPrevious: previous,
       onTogglePlaying: () => setPlaying(!playing),
     },
     /** Spread on the carousel's section. */
