@@ -1,28 +1,60 @@
+import type { CSSProperties } from 'react';
 import { useCarousel } from '../hooks/useCarousel';
 import { links } from '../links';
 import hero from '../assets/hero.webp';
 import heroSmall from '../assets/hero-1280.webp';
+import longHair from '../assets/hero-long-hair.webp';
+import longHairSmall from '../assets/hero-long-hair-1280.webp';
+import builder from '../assets/hero-builder.webp';
+import builderSmall from '../assets/hero-builder-1280.webp';
+import gala from '../assets/hero-gala.webp';
 import ButtonLink from './ButtonLink';
 import CarouselControls from './CarouselControls';
 import CarouselSlide from './CarouselSlide';
 import styles from './Hero.module.css';
 
-type Photo = { src: string; srcSet?: string; alt: string };
-type Slide = { name: string; photo?: Photo };
+type Slide = {
+  name: string;
+  src: string;
+  srcSet?: string;
+  alt: string;
+  /** Vertical focal point, and horizontal focal point on small screens. */
+  focusY: string;
+  smallFocusX: string;
+};
 
-// A slide without a photo shows a placeholder.
-// To replace one, import the image and add: photo: { src, alt: '...' }
 const slides: Slide[] = [
   {
     name: 'photo 1',
-    photo: {
-      src: hero,
-      srcSet: `${heroSmall} 1280w, ${hero} 2560w`,
-      alt: 'A smiling young person in a black hoodie sitting outdoors',
-    },
+    src: hero,
+    srcSet: `${heroSmall} 1280w, ${hero} 2560w`,
+    alt: 'A smiling young person in a black hoodie sitting outdoors',
+    focusY: '45%',
+    smallFocusX: '35%',
   },
-  { name: 'photo 2' },
-  { name: 'photo 3' },
+  {
+    name: 'photo 2',
+    src: longHair,
+    srcSet: `${longHairSmall} 1280w, ${longHair} 2560w`,
+    alt: 'A smiling young person with long dark hair in front of a leafy hedge',
+    focusY: '30%',
+    smallFocusX: '15%',
+  },
+  {
+    name: 'photo 3',
+    src: builder,
+    srcSet: `${builderSmall} 1280w, ${builder} 1804w`,
+    alt: 'A young person in a hard hat and safety vest using a power drill on a white wooden fence',
+    focusY: '20%',
+    smallFocusX: '10%',
+  },
+  {
+    name: 'photo 4',
+    src: gala,
+    alt: 'A smiling guest in red raising a bid card at a YouthCare fundraising gala',
+    focusY: '30%',
+    smallFocusX: '10%',
+  },
 ];
 
 export default function Hero() {
@@ -38,17 +70,20 @@ export default function Hero() {
             slide={current}
             className={styles.slide}
           >
-            {slide.photo ? (
-              <img
-                className={styles.photo}
-                {...slide.photo}
-                sizes="(max-width: 1023px) 100vw, max(100vw, 1440px)"
-                fetchPriority={index === 0 ? 'high' : undefined}
-                loading={index === 0 ? undefined : 'lazy'}
-              />
-            ) : (
-              <div className={styles.placeholder}>Hero {slide.name} coming soon</div>
-            )}
+            <img
+              className={styles.photo}
+              src={slide.src}
+              srcSet={slide.srcSet}
+              sizes="(max-width: 1023px) 100vw, max(100vw, 1440px)"
+              alt={slide.alt}
+              style={
+                {
+                  '--focus-y': slide.focusY,
+                  '--small-focus-x': slide.smallFocusX,
+                } as CSSProperties
+              }
+              fetchPriority={index === 0 ? 'high' : 'low'}
+            />
           </CarouselSlide>
         ))}
       </div>
