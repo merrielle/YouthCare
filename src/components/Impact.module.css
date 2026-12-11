@@ -51,6 +51,12 @@
   text-shadow: 0 2px 2px #00000033;
 }
 
+.spaced {
+  letter-spacing: 0.16em;
+  /* Cancels the space added after the last character, so the number stays centered. */
+  margin-right: -0.16em;
+}
+
 .stats li:nth-child(even) .value {
   color: var(--donate);
 }
