@@ -2,6 +2,7 @@ import { useCarousel } from '../hooks/useCarousel';
 import { links } from '../links';
 import orionPhoto from '../assets/orion-center.webp';
 import udycPhoto from '../assets/udyc.webp';
+import isisPhoto from '../assets/isis-house.webp';
 import ButtonLink from './ButtonLink';
 import CarouselControls from './CarouselControls';
 import CarouselSlide from './CarouselSlide';
@@ -49,6 +50,10 @@ const locations: Location[] = [
     body: 'Isis at Ravenna House is a twelve-bed home for LGBTQ+ young people. It opened in 1998 as Washington’s first housing program focused on LGBTQ+ youth, and residents can stay up to 18 months while they build community and work toward school, jobs and a permanent home.',
     href: links.isisHouse,
     action: 'Learn more',
+    photo: {
+      src: isisPhoto,
+      alt: 'Isis at Ravenna House, a craftsman home with a front porch and flowering trees along the path',
+    },
   },
 ];
 
