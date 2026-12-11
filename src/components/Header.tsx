@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { links } from '../links';
 import logo from '../assets/logo.svg';
 import ButtonLink from './ButtonLink';
@@ -13,10 +13,20 @@ const navItems = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  // Shrinks once scrolled. The gap between the two thresholds stops it flickering.
+  useEffect(() => {
+    const update = () =>
+      setCompact((current) => (current ? window.scrollY > 40 : window.scrollY > 120));
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   return (
     <header
-      className={styles.header}
+      className={compact ? `${styles.header} ${styles.compact}` : styles.header}
       onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
     >
       <div className={`container ${styles.inner}`}>

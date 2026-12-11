@@ -36,6 +36,8 @@
 }
 
 html {
+  /* Keeps jump links from landing under the sticky header. */
+  scroll-padding-top: 80px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

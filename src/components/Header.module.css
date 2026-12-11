@@ -1,5 +1,7 @@
+/* Stays at the top of the window; the crisis bar above it scrolls away. */
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 2;
   background: var(--white);
   box-shadow: var(--shadow-subtle);
@@ -12,6 +14,42 @@
   justify-content: space-between;
   min-height: 92px;
   padding-block: 18px;
+  transition:
+    min-height 0.3s ease,
+    padding 0.3s ease;
+}
+
+.inner img {
+  width: 208px;
+  height: auto;
+  transition: width 0.3s ease;
+}
+
+.list :is(a, button) {
+  transition:
+    padding 0.3s ease,
+    font-size 0.3s ease,
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.compact .inner {
+  min-height: 64px;
+  padding-block: 8px;
+}
+
+.compact .inner img {
+  width: 150px;
+}
+
+/* The Get Help and Donate buttons. */
+.compact .list li:nth-last-child(-n + 2) > a {
+  padding: 8px 22px;
+  font-size: 1rem;
+}
+
+.compact .link {
+  font-size: 1rem;
 }
 
 .list {
@@ -33,6 +71,9 @@
 
 .toggle {
   display: none;
+  transition:
+    padding 0.3s ease,
+    background-color 0.15s;
   padding: 10px 22px;
   border: 0;
   border-radius: 40px;
@@ -61,6 +102,10 @@
     display: block;
   }
 
+  .compact .toggle {
+    padding-block: 6px;
+  }
+
   .list {
     flex-wrap: wrap;
     gap: 8px 16px;
@@ -79,6 +124,18 @@
 @media (max-width: 400px) {
   .inner img {
     width: 164px;
-    height: auto;
+  }
+
+  .compact .inner img {
+    width: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .inner img,
+  .list :is(a, button),
+  .toggle {
+    transition: none;
   }
 }
