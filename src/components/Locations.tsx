@@ -1,6 +1,7 @@
 import { useCarousel } from '../hooks/useCarousel';
 import { links } from '../links';
 import orionPhoto from '../assets/orion-center.webp';
+import udycPhoto from '../assets/udyc.webp';
 import ButtonLink from './ButtonLink';
 import CarouselControls from './CarouselControls';
 import CarouselSlide from './CarouselSlide';
@@ -36,6 +37,10 @@ const locations: Location[] = [
     heading: 'Meals, Showers, and a Fresh Start',
     body: 'The yellow building on 15th Avenue NE is a daytime drop-in space for ages 12–24, with warm lunches, showers, laundry, clothing, legal aid, counseling and case managers who help plan the way to housing.',
     href: links.universityDistrict,
+    photo: {
+      src: udycPhoto,
+      alt: 'The pale yellow University District Youth Center building, number 4516, behind a stone wall and rosemary bush',
+    },
   },
   {
     name: 'Isis at Ravenna House',
