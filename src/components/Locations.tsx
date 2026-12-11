@@ -12,6 +12,8 @@ type Location = {
   heading: string;
   body: string;
   href: string;
+  /** Defaults to "Available services". */
+  action?: string;
   photo?: { src: string; alt: string };
 };
 
@@ -30,17 +32,18 @@ const locations: Location[] = [
   },
   {
     name: 'University District Youth Center',
-    badge: 'Placeholder',
-    heading: 'University District Youth Center',
-    body: 'Details about this location are coming soon.',
+    badge: 'Weekdays 8am - 4pm · Wed until 1pm',
+    heading: 'Meals, Showers, and a Fresh Start',
+    body: 'The yellow building on 15th Avenue NE is a daytime drop-in space for ages 12–24, with warm lunches, showers, laundry, clothing, legal aid, counseling and case managers who help plan the way to housing.',
     href: links.universityDistrict,
   },
   {
-    name: 'South Seattle Shelter',
-    badge: 'Placeholder',
-    heading: 'South Seattle Shelter',
-    body: 'Details about this location are coming soon.',
-    href: links.southSeattle,
+    name: 'Isis at Ravenna House',
+    badge: 'LGBTQ+ Housing · Ages 18 - 21',
+    heading: 'A Home Built for LGBTQ+ Youth',
+    body: 'Isis at Ravenna House is a twelve-bed home for LGBTQ+ young people. It opened in 1998 as Washington’s first housing program focused on LGBTQ+ youth, and residents can stay up to 18 months while they build community and work toward school, jobs and a permanent home.',
+    href: links.isisHouse,
+    action: 'Learn more',
   },
 ];
 
@@ -75,7 +78,7 @@ export default function Locations() {
               <p>{location.body}</p>
               <div className={styles.actions}>
                 <ButtonLink href={location.href} color="green">
-                  Available services
+                  {location.action ?? 'Available services'}
                 </ButtonLink>
                 <ButtonLink href={links.getHelp} color="dark">
                   Other locations

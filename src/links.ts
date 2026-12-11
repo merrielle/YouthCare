@@ -11,7 +11,7 @@ export const links = {
   volunteer: `${SITE}/volunteer-today/`,
   orionCenter: `${SITE}/homeless-youth-services/engagement-services/youthcares-orion-center/`,
   universityDistrict: `${SITE}/homeless-youth-services/engagement-services/university-district-youth-center/`,
-  southSeattle: `${SITE}/homeless-youth-services/engagement-services/south-seattle-shelter/`,
+  isisHouse: `${SITE}/homeless-youth-services/shelter-housing/community-living/`,
   inKindNeeds: `${SITE}/what-we-need-now/`,
   financials: `${SITE}/annual-reports-financial-information/`,
   employment: `${SITE}/employment-at-youthcare/`,
